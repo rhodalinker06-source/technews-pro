@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TechNews Pro - AI-Powered Tech News</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+        .header { text-align: center; color: #333; margin-bottom: 30px; }
+        .header h1 { color: #667eea; font-size: 3rem; }
+        .stats { display: flex; justify-content: center; gap: 30px; margin: 30px 0; }
+        .stat-card { background: #667eea; color: white; padding: 20px; border-radius: 10px; text-align: center; }
+        .stat-card h3 { font-size: 2rem; margin: 0; }
+        .article { padding: 20px; margin: 15px 0; background: #f8f9fa; border-left: 4px solid #667eea; }
+        .subscription { background: linear-gradient(135deg, #ff6b6b, #ee5a52); color: white; padding: 30px; border-radius: 15px; text-align: center; }
+        .price { font-size: 2.5rem; font-weight: bold; margin: 20px 0; }
+        .btn { background: white; color: #ff6b6b; padding: 15px 30px; border: none; border-radius: 8px; font-size: 1.1rem; cursor: pointer; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 TechNews Pro</h1>
+            <p>AI-Powered Daily Tech News Aggregation</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3>{{ total_articles }}</h3>
+                <p>Total Articles</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ today_count }}</h3>
+                <p>Today's Articles</p>
+            </div>
+            <div class="stat-card">
+                <h3>24/7</h3>
+                <p>Live Updates</p>
+            </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+            <div>
+                <h2>📰 Latest Tech News</h2>
+                {% for article in articles %}
+                <div class="article">
+                    <h3>{{ article[0] if article|length > 0 else 'No title' }}</h3>
+                    <p>Category: {{ article[2] if article|length > 2 else 'Technology' }}</p>
+                    <p><a href="{{ article[1] if article|length > 1 else '#' }}" target="_blank">Read More</a></p>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="subscription">
+                <h3>💰 Go Premium</h3>
+                <div class="price">$29<span style="font-size: 1rem;">/month</span></div>
+                <ul style="list-style: none; padding: 0;">
+                    <li>✓ Unlimited article access</li>
+                    <li>✓ Daily email delivery</li>
+                    <li>✓ API access included</li>
+                    <li>✓ Advanced filtering</li>
+                    <li>✓ Priority support</li>
+                </ul>
+                <button class="btn" onclick="alert('🎉 Premium subscription ready!\n\nRevenue potential:\n• 10 customers = $290/month\n• 50 customers = $1,450/month\n• 100 customers = $2,900/month')">
+                    🚀 Start Free Trial
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
